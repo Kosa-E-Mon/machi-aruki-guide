@@ -2121,7 +2121,7 @@ function makeCourseCard(course, prizes, distM) {
   if (course.start_date || course.end_date) {
     const s = course.start_date ? course.start_date.replace(/-/g,'/') : '';
     const e = course.end_date ? course.end_date.replace(/-/g,'/') : '';
-    period = `<div class="course-card-period">🗓 ${s}${e ? ' 〜 '+e : ''} ${t('限定')}</div>`;
+    period = `<div class="course-card-period">🗓 ${escHtml(s)}${e ? ' 〜 '+escHtml(e) : ''} ${t('限定')}</div>`;
   }
 
   const start = courseStartSpot(course);
@@ -2147,8 +2147,8 @@ function makeAreaCard(area, icon, type) {
   card.innerHTML = `
     <div class="area-card-icon">${icon}</div>
     <div class="area-card-info">
-      <div class="area-card-name">${area.name}</div>
-      <div class="area-card-desc">${area.desc || ''}</div>
+      <div class="area-card-name">${escHtml(area.name)}</div>
+      <div class="area-card-desc">${escHtml(area.desc || '')}</div>
     </div>
     <div class="area-card-arrow">›</div>
   `;
@@ -2424,7 +2424,12 @@ function goHome() { stopVoice(); stopGPS(); closeAR(); showScreen('screen-home')
 // ══════════════════════════════════════
 function showModal(title, message, confirmLabel, cancelLabel, onConfirm, onCancel) {
   document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-message').innerHTML = message.replace(/\n/g,'<br>');
+  const messageEl = document.getElementById('modal-message');
+  messageEl.replaceChildren();
+  String(message).split('\n').forEach((line, i) => {
+    if (i) messageEl.appendChild(document.createElement('br'));
+    messageEl.appendChild(document.createTextNode(line));
+  });
   document.getElementById('modal-confirm').textContent = confirmLabel;
   document.getElementById('modal-cancel').textContent = cancelLabel;
   document.getElementById('modal-confirm').onclick = () => { hideModal(); onConfirm(); };
@@ -2874,6 +2879,11 @@ function updateDistanceUI(dist, spot) {
 // ══════════════════════════════════════
 // Leafletマップ
 // ══════════════════════════════════════
+function spotPopupLabel(value) {
+  const label = document.createElement('span');
+  label.textContent = value ?? '';
+  return label;
+}
 function initMap() {
   if (leafletMap) { leafletMap.remove(); leafletMap=null; userMarker=null; destMarker=null; destCircle=null; }
   const spot = courseSpots[currentIdx];
@@ -2890,7 +2900,7 @@ function initMap() {
       radius:i===courseSpots.length-1?7:5,
       fillColor:i===courseSpots.length-1?'#9A7A3A':'#B83232',
       fillOpacity:.65, color:'white', weight:1.5
-    }).addTo(leafletMap).bindPopup(s.spot_name);
+    }).addTo(leafletMap).bindPopup(spotPopupLabel(s.spot_name));
   });
 
   updateMapDest();
@@ -2903,7 +2913,7 @@ function updateMapDest() {
   if (destMarker) leafletMap.removeLayer(destMarker);
   if (destCircle) leafletMap.removeLayer(destCircle);
   const icon = L.divIcon({ html:`<div style="background:var(--primary,#B83232);width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>`, iconSize:[18,18], iconAnchor:[9,18], className:'' });
-  destMarker = L.marker([spot.lat,spot.lng],{icon}).addTo(leafletMap).bindPopup(spot.spot_name);
+  destMarker = L.marker([spot.lat,spot.lng],{icon}).addTo(leafletMap).bindPopup(spotPopupLabel(spot.spot_name));
   destCircle = L.circle([spot.lat,spot.lng],{ radius:spot.arrive_dist, color:'#B83232', fillColor:'#B83232', fillOpacity:.07, weight:1, dashArray:'4 4' }).addTo(leafletMap);
   fitMapBounds();
 }
@@ -3044,7 +3054,7 @@ function updateNavScreen() {
     if (nextIdx < courseSpots.length) {
       const isGoal = nextIdx === courseSpots.length - 1;
       const nextSpotName = courseSpots[nextIdx].spot_name;
-      nextEl.innerHTML = `${t('次→')} <span>${nextSpotName}</span>${isGoal ? t('（ゴール）') : ''}`;
+      nextEl.innerHTML = `${t('次→')} <span>${escHtml(nextSpotName)}</span>${isGoal ? t('（ゴール）') : ''}`;
     } else {
       nextEl.innerHTML = `<span>${t('このスポットがゴールです')}</span>`;
     }
@@ -3222,7 +3232,7 @@ function showGoal() {
   const cs = document.getElementById('cert-spots'); cs.innerHTML='';
   courseSpots.forEach(s => {
     const item = document.createElement('div'); item.className='cert-sho-spot-item';
-    item.innerHTML = `<div class="cert-sho-spot-num">${s.order}</div><div class="cert-sho-spot-name">${s.spot_name}</div>`;
+    item.innerHTML = `<div class="cert-sho-spot-num">${s.order}</div><div class="cert-sho-spot-name">${escHtml(s.spot_name)}</div>`;
     cs.appendChild(item);
   });
 
@@ -3509,12 +3519,12 @@ function makePrizeCard(prize, done) {
   const whereText = done && whereArea ? `📍 ${whereParts.join(' ')}` : '';
   card.innerHTML=`
     ${done?'<div class="prize-card-bar"></div>':''}
-    <div class="prize-card-icon">${done?prize.icon:'🔒'}</div>
+    <div class="prize-card-icon">${done?escHtml(prize.icon):'🔒'}</div>
     <div class="prize-card-info">
-      <div class="prize-card-name">${prize.name}</div>
-      <div class="prize-card-desc">${prize.desc}</div>
+      <div class="prize-card-name">${escHtml(prize.name)}</div>
+      <div class="prize-card-desc">${escHtml(prize.desc)}</div>
       ${done?`<div class="prize-card-date">✓ ${tf('{date} 達成', {date: formatDate(prize.date)})}</div>`:''}
-      ${done && whereText?`<div class="prize-card-where">${whereText}</div>`:''}
+      ${done && whereText?`<div class="prize-card-where">${escHtml(whereText)}</div>`:''}
     </div>
     <div class="prize-card-status">
       <div class="prize-status-icon">${done?'🥇':'🔒'}</div>
@@ -3625,8 +3635,8 @@ function renderStamps() {
              <div class="stamp-date-in">${dateStr}</div>`
           : `<div class="stamp-icon locked-icon">🔒</div>`}
       </div>
-      <div class="stamp-name ${done?'':'locked-name'}">${stamp.name}</div>
-      ${done && area ? `<div class="stamp-where">📍 ${area}</div>` : ''}
+      <div class="stamp-name ${done?'':'locked-name'}">${escHtml(stamp.name)}</div>
+      ${done && area ? `<div class="stamp-where">📍 ${escHtml(area)}</div>` : ''}
     `;
     grid.appendChild(item);
   });
