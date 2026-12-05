@@ -168,10 +168,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
 .form-end{height:24px;}
 </style>
 <link rel="stylesheet" href="survey-course.css">
+<style>.policy-link{font-size:11px;line-height:1.4;color:var(--muted,var(--dim,#504942));text-decoration:underline;text-underline-offset:.18em;white-space:nowrap;}</style>
 </head>
 <body>
 <div class="hdr">
   <div class="hdr-title">📍 サーベイヤー <small>現地調査ツール</small></div>
+  <a class="policy-link" href="./privacy.html#editor" target="_blank" rel="noopener">プライバシー</a>
   <div class="gps-pill" id="gps-pill"><div class="gps-dot"></div><span id="gps-txt">GPS待機</span></div>
 </div>
 
@@ -593,8 +595,8 @@ function initMap(p,lat,lng){
     refreshMapSize(p); updDist(p); return;
   }
 
-  const m=L.map(mid,{zoomControl:true,attributionControl:false});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(m);
+  const m=L.map(mid,{zoomControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(m);
   MP[p]=m;
 
   const mk=L.marker([lat,lng],{draggable:true,icon:mkIcon(p)}).addTo(m);
@@ -677,8 +679,8 @@ let distPreviewMap=null,distPreviewMarker=null;
 function initDistPreview(){
   const center=[uLat??39.205493,uLng??140.547068];
   if(!distPreviewMap){
-    distPreviewMap=L.map('dist-preview-map',{zoomControl:false,attributionControl:false}).setView(center,17);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(distPreviewMap);
+    distPreviewMap=L.map('dist-preview-map',{zoomControl:false}).setView(center,17);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(distPreviewMap);
     distPreviewMarker=L.circleMarker(center,{radius:7,color:'#1050B0',fillColor:'#1050B0',fillOpacity:1}).addTo(distPreviewMap);
   } else { distPreviewMap.setView(center,17,{animate:false}); distPreviewMarker?.setLatLng(center); }
   setTimeout(()=>distPreviewMap.invalidateSize({pan:false}),60);

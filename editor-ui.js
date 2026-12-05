@@ -10,6 +10,8 @@ function uiToken(sid){try{return localStorage.getItem('lwg_editor_gas_token__'+s
 
 function initEditorWorkspace(){
   const header=document.querySelector('.hdr');
+  const policyLink=uiEl('editor-policy-link')||uiNode('a','policy-link','プライバシー');
+  policyLink.href='./privacy.html#editor';policyLink.target='_blank';policyLink.rel='noopener';
   const sheet=uiEl('sheet-url'),gas=uiEl('gas-url'),token=uiEl('gas-token');
   gas.oninput=null;token.oninput=null;token.type='password';token.autocomplete='off';
   const status=uiEl('gas-status-lbl');
@@ -47,6 +49,9 @@ function initEditorWorkspace(){
   const toolbar=uiNode('div','workspace-toolbar');toolbar.setAttribute('aria-label','編集操作');
   const menus=uiNode('div','workspace-toolbar-menus');
   menus.append(workspaceMenu('表示',panels.view,'view'),workspaceMenu('データ',panels.data,'data','データ・メディア'));
+  const helpPolicyLink=policyLink.cloneNode(true);
+  helpPolicyLink.removeAttribute('id');
+  panels.help.append(helpPolicyLink);
   utilities.append(workspaceMenu('？',panels.help,'help','ヘルプ'));
   const statusText=uiNode('span','workspace-save-status');statusText.id='workspace-save-status';statusText.setAttribute('role','status');statusText.setAttribute('aria-live','polite');
   const context=uiNode('div','workspace-toolbar-context');context.append(uiEl('ed-title'),statusText,uiEl('chg-badge'));
@@ -57,6 +62,7 @@ function initEditorWorkspace(){
   const dialog=uiNode('dialog','connection-dialog');dialog.id='connection-dialog';
   dialog.innerHTML='<div class="home-eyebrow">MACHI ARUKI GUIDE</div><h1>編集する地域に接続</h1><p>接続情報はここでまとめて設定します。GASとキーは直接保存する場合に入力してください。</p><label for="connection-recent">保存済みの接続先</label><select id="connection-recent" class="workspace-input"><option value="">新しい接続先</option></select><label for="connection-name">接続名・地域名</label><input id="connection-name" class="workspace-input" placeholder="例：増田まちあるき"><div id="connection-fields"></div><div class="connection-status" id="connection-status" role="status"></div><details><summary>接続の準備・トークンについて</summary><p>スプレッドシートの読み取り設定と、書き込み用GASのデプロイが必要です。キーは地域ごとに管理されます。接続テストではURLの応答を確認し、キーの有効性は実際の保存時に確認します。</p><div id="connection-setup"></div></details><div class="connection-actions" id="connection-actions"></div>';
   document.body.append(dialog);
+  uiEl('connection-actions').before(policyLink);
   dialog.append(uiEl('gas-modal'));
   for(const [input,label] of [[sheet,'スプレッドシートのURL または ID'],[gas,'GASのURL（直接保存する場合）'],[token,'書き込みトークンキー']]){
     const l=uiNode('label','',label);l.htmlFor=input.id;uiEl('connection-fields').append(l,input);

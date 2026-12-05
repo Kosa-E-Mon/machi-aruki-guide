@@ -427,6 +427,7 @@ table.dt{font-size:calc(var(--editor-font-size) - 2px);}
   .right-panel{width:320px;}
 }
 </style>
+<style>.policy-link{font-size:11px;line-height:1.4;color:var(--muted,var(--dim,#504942));text-decoration:underline;text-underline-offset:.18em;white-space:nowrap;}</style>
 </head>
 <body>
 
@@ -450,6 +451,7 @@ table.dt{font-size:calc(var(--editor-font-size) - 2px);}
   </div>
   <button class="btn btn-o btn-sm" onclick="testGas()">接続テスト</button>
   <button class="btn btn-blue btn-sm" onclick="showGasModal()">📋 GAS設定方法</button>
+  <a id="editor-policy-link" class="policy-link" href="./privacy.html#editor" target="_blank" rel="noopener">プライバシー</a>
   <div class="spacer"></div>
   <div class="hdr-field hdr-qr">
     <div class="hdr-lbl">読み取り用スプレッドシートURL または ID</div>
@@ -2446,8 +2448,8 @@ function showRpMap(){
 function initLeaflet(){
   if(leafletMap) return;
   const el=document.getElementById('leaflet-map');
-  leafletMap=L.map(el,{zoomControl:true,attributionControl:false});
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(leafletMap);
+  leafletMap=L.map(el,{zoomControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(leafletMap);
   mapLayerGroup=L.layerGroup().addTo(leafletMap);
   leafletMap.on('click',onEditableMapClick);
 }
@@ -3218,6 +3220,6 @@ function loadGoogleFont(name){
 }
 
 </script>
-<script src="editor-ui.js?v=20261110-audio"></script>
+<script src="editor-ui.js?v=20261205-privacy"></script>
 </body>
 </html>

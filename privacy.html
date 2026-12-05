@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="まちあるきガイドと運営ツールが、位置情報・散策記録・利用状況・編集データをどのように扱うかのご案内。">
+<title>プライバシーポリシー | まちあるきガイド（正式版）</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8f5ec;--paper:#fffdf8;--ink:#242c25;--muted:#505c51;--link:#235e46;--line:#cdcfc1}
+@media(prefers-color-scheme:dark){:root{--bg:#181e19;--paper:#212a23;--ink:#edf2e9;--muted:#c1cec2;--link:#a5dfbd;--line:#4b5d50}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.8 system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:51rem;padding:1.25rem;margin:auto}header{border-bottom:1px solid var(--line);background:var(--paper)}h1{font-size:clamp(1.55rem,5vw,2.25rem);line-height:1.35;margin:.35rem 0}h2{font-size:1.25rem;line-height:1.5;margin:2rem 0 .45rem}h3{font-size:1.05rem;margin:1.4rem 0 .3rem}p,ul{margin:.5rem 0 1rem}ul{padding-inline-start:1.5rem}li+li{margin-top:.45rem}a{color:var(--link);text-underline-offset:.16em}a:focus-visible{outline:2px solid currentColor;outline-offset:.2rem}.meta{color:var(--muted)}nav{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem}nav ul{margin:.45rem 0}.back{display:inline-block}footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" href="./index.html">← まちあるきガイドに戻る</a>
+<h1>プライバシーポリシー</h1>
+<p class="meta">まちあるきガイド（正式版） ／ 制定：2026年12月5日</p>
+</div></header>
+<main class="wrap">
+<p>この方針は、まちあるきガイド（正式版）と、同じサイトのエディター・サーベイヤー・メディア変換／登録ツールに適用します。別の団体が運営する複製サイトには、その運営者の方針が適用されます。</p>
+<nav aria-label="目次"><ul>
+<li><a href="#walk">散策する方：位置情報・御朱印帳</a></li>
+<li><a href="#analytics">アクセス解析・外部サービス</a></li>
+<li><a href="#drive">Google ドライブへのバックアップ</a></li>
+<li><a href="#editor">コースを作る方：運営ツール</a></li>
+<li><a href="#choices">設定・削除・お問い合わせ</a></li>
+</ul></nav>
+<section id="walk">
+<h2>1. 散策中の位置情報と記録</h2>
+<p>ブラウザーで位置情報を許可すると、近いコースの案内、地図上の現在地、スポットへの接近・到着判定、歩行距離の算出に使います。これらの判定・計算は端末上で行います。本アプリは、散策者のGPSの軌跡を御朱印帳やバックアップに保存しません。</p>
+<p>ただし、<strong>散策中の天気を調べるときは、取得した緯度・経度を天気サービスの Open-Meteo に送信します</strong>。コースや地域の基準地点で天気を調べる場合もあります。公式の暑さ指数の表示が設定されている地域では、観測地点のコードを設定先の中継サービスに送ります。地図の表示領域によって、現在地周辺の地図画像が地図サービスに要求されることもあります。Open-Meteo の方針では、無料APIの障害調査用ログに座標が含まれることがあり、90日後に削除されます。</p>
+<p>御朱印帳の記録、訪れた地域・お気に入り、累積歩行距離、途中から再開するための情報、画面設定などはブラウザー内に保存します。修了証の画像や、手動で書き出したバックアップはご自身の端末に保存されます。位置情報を許可しなくても閲覧できる情報はありますが、近い順の表示や自動到着判定などは制限されます。</p>
+</section>
+<section id="analytics">
+<h2>2. 利用状況の計測と外部サービス</h2>
+<p>本体では、使われ方を知り案内を改善するため、Google アナリティクス 4 を使用します。Google は Cookie やブラウザーの識別子等を用いて、閲覧したページ・参照元、ブラウザーや端末に関する情報などを処理します。本体からは、コースの表示・選択・開始・完歩、到着操作、修了証の保存操作などのイベントと、コース名・ID、スポット名、歩行距離等の関連項目を送ります。アプリの計測イベントに氏名、メールアドレス、GPS座標、Google ドライブのバックアップ内容は含めません。</p>
+<p><a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google による情報の利用</a> ／ <a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Google アナリティクスの無効化アドオン（対応ブラウザー）</a></p>
+<ul>
+<li><strong>配信：</strong>GitHub Pages は配信と安全対策に使われます。GitHub はセキュリティ目的で接続元IPアドレスを記録します。<a href="https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーステートメント</a></li>
+<li><strong>天気・地図：</strong>Open-Meteo は天気の取得に、OpenStreetMap は地図画像の表示に使われます。地図配信先には表示する地図画像の位置・縮尺などが送られます。<a href="https://open-meteo.com/en/terms">Open-Meteo の方針</a> ／ <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation の方針</a></li>
+<li><strong>案内データ・写真・音声・画面表示：</strong>コース情報は Google スプレッドシートから、写真・音声は GitHub Pages、Google ドライブ、地域の運営者が指定した配信先などから読み込みます。フォントや画面・音声処理用のライブラリーには Google Fonts、cdnjs、jsDelivr などを使います。各配信先には接続元IPアドレスなど、通信に伴う情報が伝わります。ブラウザーの読み上げを使う場合、音声の種類によってはブラウザーやOS側の音声サービスで案内文が処理されます。</li>
+</ul>
+</section>
+<section id="drive">
+<h2>3. Google ドライブへのバックアップ（任意）</h2>
+<p>「Googleでバックアップ」を選び、ご自身で許可した場合に限り、Google ドライブ内のこのアプリ専用領域（<code>drive.appdata</code>）にアクセスします。対象は、御朱印帳、訪問地域・お気に入り、累積歩行距離、途中経過、獲得カード情報などをまとめたバックアップです。同期・復元のために、このデータを読み込み、端末の記録と統合して更新します。通常のドライブのファイル、メール、連絡先にアクセスする権限は求めません。</p>
+<p>バックアップはご自身の Google ドライブ内に保存されます。アプリが Google ドライブ API から読み込んだ情報は、同期・復元にのみ使用し、広告やアクセス解析に利用せず、運営者の別のデータベースや他の提供先へ送信しません。Google から取得するデータの使用は、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータポリシー</a>（限定的使用の要件を含む）に従います。連携しなくても散策や端末内の記録を利用できます。<a href="https://policies.google.com/privacy?hl=ja">Google のプライバシーポリシー</a> ／ <a href="https://developers.google.com/workspace/drive/api/guides/appdata">アプリ専用データ領域の説明</a></p>
+</section>
+<section id="editor">
+<h2>4. コース作成・現地調査・メディア登録</h2>
+<h3>エディター</h3>
+<p>指定した Google スプレッドシートから、コース、スポット、施設、座標、説明文、写真・音声のURLなどを読み込みます。保存操作を行うと、編集対象の表の行データと書き込み用トークンを、設定した Google Apps Script（GAS）の接続先へ送ります。接続設定・書き込み用トークン・画面設定などは、このブラウザー内に記憶されることがあります。共有端末ではトークンを残さず、個人情報や秘密情報を共有用のシートや公開する原稿へ入れないでください。</p>
+<h3>サーベイヤー</h3>
+<p>許可した端末の位置情報を使って、スポットや施設の位置を確認します。登録・更新した地点の座標や名称などは端末内に保存され、GAS接続を設定している場合は、登録・更新・削除に伴って対象の表の行データが送られます。測定機能がある版では、計測結果を端末内に保持し、シート保存の操作をした場合は、距離・所要時間などのコース情報と書き込み用トークンを指定の接続先に送ります。</p>
+<h3>メディア変換・GitHub登録</h3>
+<p>選んだ写真や音声の変換はブラウザー内で行います。「GitHubへ登録」を操作した場合だけ、変換した素材と登録先の情報を、入力された GitHub アクセストークンを使って GitHub に送ります。接続先の設定はブラウザー内に、トークンはタブのセッション内に保存されます。公開リポジトリや公開URLに置いた素材は第三者が閲覧できます。第三者の顔・声などが含まれる場合は、公開できる素材か確認してから登録してください。</p>
+</section>
+<section id="choices">
+<h2>5. 許可の変更・データの削除・お問い合わせ</h2>
+<ul>
+<li>位置情報の許可はブラウザーのサイト設定で変更できます。端末内の履歴・接続設定はサイトデータを削除すると消去されます。この2版は同じホストで公開されているため、サイトデータを一括削除すると両方の記録や設定に影響することがあります。必要な履歴は先に書き出してください。</li>
+<li>ドライブ連携はアプリのログアウト、または<a href="https://myaccount.google.com/connections?hl=ja">Google アカウントの接続設定</a>から解除できます。<strong>連携解除だけでは、すでに保存されたバックアップは消えません。</strong> 削除する場合は、パソコン版 Google ドライブの設定から「アプリの管理」で対象アプリの非表示のアプリデータを削除してください。ブラウザー内の記録やご自身が書き出したファイルは別途削除してください。</li>
+<li>シートやリポジトリに送信した運営データの修正・削除は、その保存先の管理者にご確認ください。各外部サービス側の記録には、それぞれの方針・設定が適用されます。</li>
+</ul>
+<p>運営・お問い合わせ：まちあるきガイド開発者 小坂将人（観光デジタルCKK部）。ご質問、取扱いの確認・訂正・削除のご相談は <a href="mailto:masato.kosaka@gmail.com">masato.kosaka@gmail.com</a> まで。対応に必要な範囲でご連絡内容を使用します。パスワードや書き込み用トークンは送らないでください。</p>
+<p>機能や外部サービスの変更に応じて、このページを更新します。</p>
+</section>
+<footer><a href="./index.html">まちあるきガイドに戻る</a></footer>
+</main>
+</body>
+</html>

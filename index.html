@@ -792,7 +792,7 @@ body {
   <div class="cloud-bar" id="cloud-bar">
     <div class="cloud-login-area" id="cloud-login-area">
       <button class="btn-cloud-login" onclick="signIn()">☁ Googleでバックアップ</button>
-      <div class="cloud-login-hint">御朱印帳・履歴をクラウドに保存<br>機種変更時に復元できます</div>
+      <div class="cloud-login-hint">御朱印帳・履歴をクラウドに保存<br><a href="./privacy.html#drive" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">保存する情報と削除方法</a></div>
     </div>
     <div class="cloud-user-area" id="cloud-user-area">
       <div class="cloud-dot idle" id="cloud-status-dot"></div>
@@ -2058,7 +2058,12 @@ function renderHome() {
   // プライバシー注記（固定）
   const privacyNote = document.createElement('div');
   privacyNote.className = 'privacy-note';
-  privacyNote.textContent = t('位置情報は近接判定のみに使用し、外部へ送信しません。匿名の利用状況を統計情報として取得しています。');
+  privacyNote.append(document.createTextNode(t('位置情報は散策案内と天気の取得に使用します。天気の取得時は位置情報を外部の天気サービスに送信します。Google アナリティクスで利用状況を計測しています。')), document.createElement('br'));
+  const privacyLink = document.createElement('a');
+  privacyLink.href = './privacy.html';
+  privacyLink.style.cssText = 'color:var(--home-subtext,#706556);font-size:12px;text-decoration:underline;text-underline-offset:.18em';
+  privacyLink.textContent = t('プライバシーポリシー');
+  privacyNote.appendChild(privacyLink);
   body.appendChild(privacyNote);
 }
 
@@ -2872,8 +2877,8 @@ function updateDistanceUI(dist, spot) {
 function initMap() {
   if (leafletMap) { leafletMap.remove(); leafletMap=null; userMarker=null; destMarker=null; destCircle=null; }
   const spot = courseSpots[currentIdx];
-  leafletMap = L.map('leaflet-map',{zoomControl:false,attributionControl:false}).setView([spot.lat,spot.lng],16);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(leafletMap);
+  leafletMap = L.map('leaflet-map',{zoomControl:false}).setView([spot.lat,spot.lng],16);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(leafletMap);
 
   // ルート線
   const coords = courseSpots.map(s=>[s.lat,s.lng]);
