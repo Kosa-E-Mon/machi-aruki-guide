@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <script src="spot-media.js?v=20261110-audio"></script>
+<script src="survey-assignments-v03.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#FFFFFF">
@@ -81,9 +82,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
 .map-ph{height:200px;background:var(--raised);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dim);font-size:13px;text-align:center;padding:20px;line-height:1.9;}
 .map-ph-ic{font-size:40px;opacity:.25;}
 #spot-map,#fac-map{height:240px;display:none;}
-.dist-ov{position:absolute;top:8px;right:8px;background:var(--dist-overlay-bg,rgba(255,255,255,.82));border:2px solid var(--border2);border-radius:8px;padding:8px 12px 26px;font-family:var(--mono);font-size:13px;line-height:2;z-index:500;box-shadow:0 2px 10px rgba(0,0,0,.12);display:none;min-width:145px;backdrop-filter:blur(3px);}
-.dist-ov.pos-rb{top:auto;bottom:8px;right:8px;}
-.dist-ov.pos-lb{top:auto;bottom:8px;left:8px;right:auto;}
+.dist-ov{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.97);border:2px solid var(--border2);border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:12px;line-height:2;z-index:500;box-shadow:0 2px 10px rgba(0,0,0,.12);display:none;min-width:145px;}
 .dist-ov.show{display:block;}
 .dist-row{display:flex;align-items:center;gap:6px;}
 .dist-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
@@ -91,12 +90,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
 .dist-val.outside{color:var(--dim);}
 .dist-val.approach{color:var(--amber);}
 .dist-val.arrive{color:var(--green);}
-.dist-move{position:absolute;right:5px;bottom:2px;border:0;background:transparent;color:var(--dim);font:700 10px var(--sans);padding:1px 4px;cursor:pointer;}
-.dist-move:active{color:var(--text);}
-.dist-preview{position:relative;height:220px;margin-top:10px;border:2px solid var(--border2);border-radius:10px;overflow:hidden;background:var(--raised);}
-#dist-preview-map{width:100%;height:100%;}
-.dist-preview-panel{position:absolute;top:8px;right:8px;z-index:500;background:var(--dist-overlay-bg,rgba(255,255,255,.82));border:2px solid var(--border2);border-radius:8px;padding:7px 10px;font:13px/1.8 var(--mono);box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(3px);pointer-events:none;}
-.dist-preview-note{position:absolute;left:8px;bottom:7px;z-index:500;background:rgba(0,0,0,.58);color:#fff;border-radius:4px;padding:3px 7px;font-size:10px;pointer-events:none;}
 .map-hint{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;padding:4px 9px;border-radius:4px;z-index:500;pointer-events:none;}
 
 /* RANGE */
@@ -172,7 +165,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
 </head>
 <body>
 <div class="hdr">
-  <div class="hdr-title">📍 サーベイヤー <small>現地調査ツール</small></div>
+  <div class="hdr-title">📍 サーベイヤー <small>提出専用・試作 0.3</small></div>
   <a class="policy-link" href="./privacy.html#editor" target="_blank" rel="noopener">プライバシー</a>
   <div class="gps-pill" id="gps-pill"><div class="gps-dot"></div><span id="gps-txt">GPS待機</span></div>
 </div>
@@ -185,6 +178,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
 </div>
 
 <div class="content">
+<div class="sett-g" style="padding:.6rem 1rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem;background:#EEF7F3"><strong id="field-current-assignment">今回の調査</strong><button type="button" class="btn-a green" id="field-assignment-new-top">新しい調査を始める</button></div>
 
 <!-- ========== スポット ========== -->
 <div class="screen active" id="screen-spot">
@@ -195,6 +189,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
       autocomplete="off" oninput="onName('s',this.value)">
   </div>
 
+  <div class="form-group"><label class="form-label" for="s-note">現地メモ（任意）</label><textarea class="field-in" id="s-note" maxlength="3000" placeholder="案内が出る位置・目印など"></textarea></div>
   <div class="form-group">
     <div class="form-label"><span class="req">*</span> スポットID <code>spot_id</code></div>
     <input type="text" class="field-in mono" id="s-id" placeholder="名前入力で自動生成"
@@ -233,7 +228,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
         <div class="dist-dot" style="background:#1050B0"></div>
         現在&nbsp;<span class="dist-val" id="s-dist-now">—</span>m
       </div>
-      <button class="dist-move" type="button" onclick="cycleDistOverlay('s')">位置 ↗</button>
     </div>
     <div class="map-hint">📌 マーカーをドラッグして調整</div>
   </div>
@@ -278,7 +272,9 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
     <input type="file" id="s-photo-in" accept="image/*" capture="environment" style="display:none" onchange="onPhoto('s',this)">
   </div>
 
-  <button class="btn-submit" onclick="submitSpot()">✅ スポットを登録</button>
+  <p class="form-label">この端末に下書きを保存します。スプレッドシートには送信しません。</p>
+  <button class="btn-submit" onclick="submitSpot()">💾 スポットを端末に保存</button>
+  <button type="button" class="btn-submit" id="field-submit-from-spot">提出へ進む</button>
   <div class="form-end"></div>
 </div>
 
@@ -324,7 +320,6 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
         <div class="dist-dot" style="background:#1050B0"></div>
         現在&nbsp;<span class="dist-val" id="f-dist-now">—</span>m
       </div>
-      <button class="dist-move" type="button" onclick="cycleDistOverlay('f')">位置 ↗</button>
     </div>
     <div class="map-hint">📌 マーカーをドラッグして調整</div>
   </div>
@@ -369,31 +364,24 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
     <input type="file" id="f-photo-in" accept="image/*" capture="environment" style="display:none" onchange="onPhoto('f',this)">
   </div>
 
-  <button class="btn-submit" onclick="submitFac()">✅ 施設を登録</button>
+  <p class="form-label">この端末に下書きを保存します。スプレッドシートには送信しません。</p>
+  <button class="btn-submit" onclick="submitFac()">💾 施設を端末に保存</button>
+  <button type="button" class="btn-submit" id="field-submit-from-fac">提出へ進む</button>
   <div class="form-end"></div>
 </div>
 
 <!-- ========== 履歴 ========== -->
 <div class="screen" id="screen-hist">
-  <div class="sec-hdr" style="margin-bottom:10px;">登録済みデータ</div>
+  <div class="sec-hdr" style="margin-bottom:10px;">今回の調査の下書き・参照データ</div>
+  <div class="sett-g"><h2 class="sec-hdr">この端末の調査</h2><label for="field-assignment-picker">保存済みの調査</label><select id="field-assignment-picker" class="field-in"></select><div class="sett-row"><button id="field-assignment-open" type="button" class="btn-a">選んだ調査を開く</button><button id="field-assignment-new" type="button" class="btn-a green">新しい調査を始める</button></div><button id="field-assignment-carry" type="button" class="btn-a" hidden>旧版の下書きを別の調査へコピー</button><p id="field-assignment-status" role="status">新しく始めても前の調査は消えません。引き継ぎは明示して選びます。</p></div>
+  <div class="sett-g"><h2 class="sec-hdr" id="field-submit-heading" tabindex="-1">運営へ提出</h2><p>今回のスポット・写真・コース計測を1ファイルにします。保存後、メール等でファイルを選んで添付してください。この画面から自動送信しません。施設の下書きは端末に残ります。</p><label for="field-area">地区</label><input id="field-area" class="field-in" maxlength="100" placeholder="例：増田"><label for="field-team">班</label><input id="field-team" class="field-in" maxlength="100" placeholder="例：A班"><button type="button" class="btn-a primary" id="field-export">調査結果JSONをダウンロード</button><p class="st-msg show info" role="status" id="field-export-status">シートには書き込みません。</p></div>
   <div id="hist-list"></div>
 </div>
 
 <!-- ========== 設定 ========== -->
 <div class="screen" id="screen-sett">
-  <div class="sec-hdr">GAS 書き込み設定</div>
-  <div class="sett-g">
-    <div class="sett-lbl">Google Apps Script URL</div>
-    <textarea class="field-in" id="gas-url-in"
-      style="font-family:var(--mono);font-size:11px;min-height:64px;resize:none;"
-      placeholder="https://script.google.com/macros/s/…/exec"></textarea>
-    <div class="sett-row">
-      <button class="btn-a primary" onclick="saveGas()">💾 保存</button>
-      <button class="btn-a green" onclick="testGas()">🔌 接続テスト</button>
-    </div>
-    <div class="st-msg" id="gas-st"></div>
-  </div>
-
+  <div class="sec-hdr">提出専用</div>
+  <p class="sett-g">本番シートへの書き込みは行いません。結果は履歴から保存し、運営へ渡します。</p>
   <div class="sec-hdr">スプレッドシート同期（ID重複チェック用）</div>
   <div class="sett-g">
     <div class="sett-lbl">スプレッドシート URL / ID</div>
@@ -409,35 +397,18 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text);max-width:48
   <div class="sec-hdr">データ管理</div>
   <div class="sett-g">
     <div style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.8;">
-      このアプリのローカルデータのみ削除。スプレッドシートには影響しません。
+      今回の調査のローカルデータのみ削除。前の調査やスプレッドシートには影響しません。
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn-a danger" onclick="clearData('spots')">スポット削除</button>
       <button class="btn-a danger" onclick="clearData('facilities')">施設削除</button>
-      <button class="btn-a danger" onclick="clearData('all')">全削除</button>
-    </div>
-  </div>
-
-  <div class="sec-hdr">地図上の距離表示</div>
-  <div class="sett-g">
-    <div class="sett-lbl">到着圏・接近圏パネルの背景</div>
-    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:8px;"><input type="checkbox" id="dist-overlay-visible" checked> 距離表示パネルを表示する</label>
-    <div class="sett-row" style="align-items:center;">
-      <input type="color" id="dist-bg-color" value="#ffffff" style="width:48px;height:38px;padding:2px;border:2px solid var(--border2);border-radius:8px;">
-      <label style="flex:1;font-size:12px;color:var(--muted);">透明度 <input type="number" id="dist-bg-opacity" min="0.2" max="1" step="0.01" value="0.82" style="width:76px;" class="field-in"> </label>
-    </div>
-    <div class="sett-row"><button class="btn-a primary" onclick="saveDistOverlayStyle()">💾 表示設定を保存</button></div>
-    <div class="st-msg" id="dist-style-st"></div>
-    <div class="dist-preview" id="dist-preview-wrap">
-      <div id="dist-preview-map"></div>
-      <div class="dist-preview-panel" id="dist-preview-panel"><span style="color:#186020">● 到着圏　15 m</span><br><span style="color:#A04800">◌ 接近圏　30 m</span><br><span style="color:#1050B0">● 現在　55 m</span></div>
-      <div class="dist-preview-note">現在地を中心にした表示例</div>
+      <button class="btn-a danger" onclick="clearData('all')">今回のスポット・施設を削除</button>
     </div>
   </div>
 </div>
 
 </div><!-- /content -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
@@ -505,7 +476,7 @@ function toRomaji(str){
 // =========================================================
 // STATE
 // =========================================================
-const S={gasUrl:'',sheetId:'',spots:[],facilities:[],blobs:{},edit:null};
+const S={sheetId:'',spots:[],facilities:[],blobs:{},edit:null};
 const MP={},MK={},MC={},MU={};   // maps, markers, circles, user-markers
 let uLat=null,uLng=null,rTimer=null;
 
@@ -513,23 +484,11 @@ let uLat=null,uLng=null,rTimer=null;
 // INIT
 // =========================================================
 function init(){
-  S.gasUrl=lsg('gasUrl')||'';
   S.sheetId=lsg('sheetId')||'';
   S.spots=lsj('spots')||[];
   S.facilities=lsj('facilities')||[];
-  const gu=document.getElementById('gas-url-in');
   const si=document.getElementById('sheet-id-in');
-  if(gu) gu.value=S.gasUrl;
   if(si) si.value=S.sheetId;
-  applyDistOverlayStyle();
-  const bg=document.getElementById('dist-bg-color'), op=document.getElementById('dist-bg-opacity');
-  if(bg) bg.value=lsg('distBgColor')||'#ffffff';
-  if(op) op.value=lsg('distBgOpacity')||'0.82';
-  const vis=document.getElementById('dist-overlay-visible');
-  if(vis) vis.checked=lsg('distOverlayVisible')!=='false';
-  bg?.addEventListener('input',previewDistOverlayStyle);
-  op?.addEventListener('input',previewDistOverlayStyle);
-  vis?.addEventListener('change',previewDistOverlayStyle);
   updBadge();
   startWatch();
 }
@@ -570,6 +529,7 @@ function setCoords(p,lat,lng,acc){
   c.className='coord-box has';
   c.innerHTML='<div>'+lat.toFixed(6)+', '+lng.toFixed(6)+'</div><div class="coord-sub">精度: ±'+acc+'m</div>';
   initMap(p,lat,lng);
+  window.SurveyAssignments.saveForms();
 }
 
 // =========================================================
@@ -592,7 +552,7 @@ function initMap(p,lat,lng){
     MK[p].setLatLng([lat,lng]);
     Object.values(MC[p]).forEach(c=>c.setLatLng([lat,lng]));
     MP[p].setView([lat,lng],18);
-    refreshMapSize(p); updDist(p); return;
+    updDist(p); return;
   }
 
   const m=L.map(mid,{zoomControl:true});
@@ -611,6 +571,7 @@ function initMap(p,lat,lng){
     c.className='coord-box has';
     c.innerHTML='<div>'+pos.lat.toFixed(6)+', '+pos.lng.toFixed(6)+'</div><div class="coord-sub">📌 ドラッグで微調整済み</div>';
     updDist(p);
+    window.SurveyAssignments.saveForms();
   });
 
   if(p==='s'){
@@ -629,96 +590,8 @@ function initMap(p,lat,lng){
 
   m.setView([lat,lng],18);
   document.getElementById(p+'-dist-ov').classList.add('show');
-  applyDistOverlayVisibility();
-  refreshMapSize(p);
   updDist(p);
 }
-
-function applyDistOverlayVisibility(){
-  const visible=(lsg('distOverlayVisible')||'true')!=='false';
-  ['s','f'].forEach(p=>{
-    const el=document.getElementById(p+'-dist-ov');
-    if(el) el.style.display=visible&&el.classList.contains('show')?'block':'none';
-  });
-  const preview=document.getElementById('dist-preview-panel');
-  if(preview) preview.style.display=visible?'block':'none';
-}
-
-function previewDistOverlayStyle(){
-  const color=document.getElementById('dist-bg-color')?.value||'#ffffff';
-  const opacity=Math.min(1,Math.max(.2,parseFloat(document.getElementById('dist-bg-opacity')?.value||'.82')));
-  document.documentElement.style.setProperty('--dist-overlay-bg',hexToRgba(color,opacity));
-  const visible=document.getElementById('dist-overlay-visible')?.checked!==false;
-  document.documentElement.style.setProperty('--dist-overlay-display',visible?'block':'none');
-  applyDistOverlayVisibility();
-  updateDistPreview();
-}
-
-function hexToRgba(hex,alpha){
-  const m=String(hex||'').match(/^#([0-9a-f]{6})$/i); if(!m) return `rgba(255,255,255,${alpha})`;
-  const n=parseInt(m[1],16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${alpha})`;
-}
-function applyDistOverlayStyle(){
-  const color=lsg('distBgColor')||'#ffffff';
-  const opacity=Math.min(1,Math.max(.2,parseFloat(lsg('distBgOpacity')||'.82')));
-  document.documentElement.style.setProperty('--dist-overlay-bg',hexToRgba(color,opacity));
-  document.documentElement.style.setProperty('--dist-overlay-display',(lsg('distOverlayVisible')||'true')==='false'?'none':'block');
-  applyDistOverlayVisibility();
-}
-function saveDistOverlayStyle(){
-  const color=document.getElementById('dist-bg-color')?.value||'#ffffff';
-  const opacity=Math.min(1,Math.max(.2,parseFloat(document.getElementById('dist-bg-opacity')?.value||'.82')));
-  lsg('distBgColor',color); lsg('distBgOpacity',String(opacity));
-  lsg('distOverlayVisible',String(document.getElementById('dist-overlay-visible')?.checked!==false));
-  applyDistOverlayStyle(); previewDistOverlayStyle(); updateDistPreview();
-  const op=document.getElementById('dist-bg-opacity'); if(op) op.value=opacity.toFixed(2);
-  setSt('dist-style-st','✅ 表示設定を保存しました','ok');
-}
-
-let distPreviewMap=null,distPreviewMarker=null;
-function initDistPreview(){
-  const center=[uLat??39.205493,uLng??140.547068];
-  if(!distPreviewMap){
-    distPreviewMap=L.map('dist-preview-map',{zoomControl:false}).setView(center,17);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(distPreviewMap);
-    distPreviewMarker=L.circleMarker(center,{radius:7,color:'#1050B0',fillColor:'#1050B0',fillOpacity:1}).addTo(distPreviewMap);
-  } else { distPreviewMap.setView(center,17,{animate:false}); distPreviewMarker?.setLatLng(center); }
-  setTimeout(()=>distPreviewMap.invalidateSize({pan:false}),60);
-  updateDistPreview();
-}
-function updateDistPreview(){
-  const panel=document.getElementById('dist-preview-panel');
-  if(panel) panel.style.background=getComputedStyle(document.documentElement).getPropertyValue('--dist-overlay-bg').trim();
-}
-
-function refreshMapSize(p){
-  const m=MP[p]; if(!m) return;
-  [0,80,250,600].forEach(ms=>setTimeout(()=>m.invalidateSize({pan:false,animate:false}),ms));
-}
-
-const DIST_POSITIONS=['rt','rb','lb'];
-function cycleDistOverlay(p){
-  const el=document.getElementById(p+'-dist-ov'); if(!el) return;
-  const key='survey_dist_pos_'+p;
-  const current=localStorage.getItem(key)||'rt';
-  const next=DIST_POSITIONS[(DIST_POSITIONS.indexOf(current)+1)%DIST_POSITIONS.length];
-  el.classList.remove('pos-rb','pos-lb');
-  if(next==='rb') el.classList.add('pos-rb');
-  if(next==='lb') el.classList.add('pos-lb');
-  localStorage.setItem(key,next);
-}
-
-function restoreDistOverlayPosition(p){
-  const pos=localStorage.getItem('survey_dist_pos_'+p)||'rt';
-  const el=document.getElementById(p+'-dist-ov'); if(!el) return;
-  el.classList.remove('pos-rb','pos-lb');
-  if(pos==='rb') el.classList.add('pos-rb');
-  if(pos==='lb') el.classList.add('pos-lb');
-}
-
-window.addEventListener('resize',()=>Object.keys(MP).forEach(refreshMapSize));
-window.addEventListener('orientationchange',()=>Object.keys(MP).forEach(refreshMapSize));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden) Object.keys(MP).forEach(refreshMapSize);});
 
 function updC(p){
   if(!MC[p]) return;
@@ -752,6 +625,7 @@ function updDist(p){
   if(p==='s'){
     const ar=parseInt(document.getElementById('s-ar').value)||15;
     const ap=parseInt(document.getElementById('s-ap').value)||30;
+    const z=d<=ar?'到着':d<=ap?'近接':'範囲外'; el.textContent=d+' m・'+z;
     el.className='dist-val '+(d<=ar?'arrive':d<=ap?'approach':'outside');
   } else {
     const tr=parseInt(document.getElementById('f-tr').value)||50;
@@ -865,7 +739,8 @@ async function submitSpot(){
   if(!MK['s']){toast('位置情報を取得してください','err');return;}
   const pos=MK['s'].getLatLng();
   const fn=document.getElementById('s-fname').value.trim();
-  const original=editing?S.spots.find(r=>r.spot_id===S.edit.id):null;
+  const previousId=editing?S.edit.id:id;
+  const original=editing?S.spots.find(r=>r.spot_id===previousId):null;
   const row=SpotMedia.mergeSurvey(original,{
     spot_id:id, spot_name:name,
     lat:pos.lat.toFixed(6), lng:pos.lng.toFixed(6),
@@ -880,19 +755,16 @@ async function submitSpot(){
   });
   // Survey edits position/name/radii only; retain all Editor text, URLs and references.
   if(original)for(const key of Object.keys(original))if(!['spot_id','spot_name','lat','lng','approach_dist','arrive_dist'].includes(key))row[key]=original[key];
-  if(editing){
-    const idx=S.spots.findIndex(r=>r.spot_id===S.edit.id);
-    if(idx>=0) S.spots[idx]=row;
-    else S.spots.push(row);
-    S.edit=null;
-  }else{
-    S.spots.push(row);
-  }
-  lsj('spots',S.spots);
-  await gasWrite('spots',S.spots);
+  if(Number(row.arrive_dist)>Number(row.approach_dist)){toast('到着範囲は近接範囲以下にしてください','err');return;}
+  row._field_note=document.getElementById('s-note').value.trim();
+  if(!await window.SurveySubmission.attachDraftPhoto('s',row))return;
+  if(editing&&S.edit?.id!==previousId){toast('編集中の地点が変わりました。もう一度保存してください。','err');return;}
+  const rows=upsertLocalDraft(S.spots,'spot_id',previousId,row);
+  if(!saveLocalSurveyRows('spots',rows)) return;
+  S.edit=null;
   updBadge();
-  toast((editing?'✅ スポット「':'✅ スポット「')+name+'」を'+(editing?'更新':'登録'),'ok');
-  resetForm('s'); showTab('spot');
+  toast('「'+name+'」を端末に保存しました。シートは未変更です。','ok',5500);
+  resetForm('s'); window.SurveyAssignments.saveForms(); showTab('spot');
 }
 
 async function submitFac(){
@@ -916,25 +788,18 @@ async function submitFac(){
     // photo_urlは書き込まない: 空欄なら {facility_id}.webp が自動導出される(仮の.jpg名は導出を壊す)
     photo_url:'',
   };
-  if(editing){
-    const idx=S.facilities.findIndex(r=>r.facility_id===S.edit.id);
-    if(idx>=0) S.facilities[idx]=row;
-    else S.facilities.push(row);
-    S.edit=null;
-  }else{
-    S.facilities.push(row);
-  }
-  lsj('facilities',S.facilities);
-  await gasWrite('facilities',S.facilities);
+  const rows=upsertLocalDraft(S.facilities,'facility_id',editing?S.edit.id:id,row);
+  if(!saveLocalSurveyRows('facilities',rows)) return;
+  S.edit=null;
   updBadge();
-  toast((editing?'✅ 施設「':'✅ 施設「')+name+'」を'+(editing?'更新':'登録'),'ok');
-  resetForm('f'); showTab('hist');
+  toast('「'+name+'」を端末に保存しました。シートは未変更です。','ok',5500);
+  resetForm('f'); window.SurveyAssignments.saveForms(); showTab('hist');
 }
 
 function resetForm(p){
   if(S.edit&&((p==='s'&&S.edit.type==='spot')||(p==='f'&&S.edit.type==='facility'))) S.edit=null;
   const btn=document.querySelector(p==='s'?'#screen-spot .btn-submit':'#screen-fac .btn-submit');
-  if(btn) btn.textContent=p==='s'?'➕ スポットを登録':'➕ 施設を登録';
+  if(btn) btn.textContent=p==='s'?'💾 スポットを端末に保存':'💾 施設を端末に保存';
   ['id','name','fname'].forEach(f=>{
     const el=document.getElementById(p+'-'+f);
     if(el){el.value='';delete el.dataset.manual;}
@@ -946,6 +811,7 @@ function resetForm(p){
   const c=document.getElementById(p+'-coord');
   c.className='coord-box';
   c.innerHTML='<div>座標未取得</div><div class="coord-sub">GPSボタンを押してください</div>';
+  if(p==='s')document.getElementById('s-note').value='';
   delete S.blobs[p];
   if(p==='s'){document.getElementById('s-ap').value='30';document.getElementById('s-ar').value='15';}
   else{
@@ -965,13 +831,25 @@ function resetForm(p){
 // =========================================================
 // GAS
 // =========================================================
-async function gasWrite(sheet,rows){
-  if(!S.gasUrl) return;
+function upsertLocalDraft(rows,key,id,row){
+  const draft={...rows.find(r=>r[key]===id),...row,_survey_local_draft:true};
+  return rows.some(r=>r[key]===id)?rows.map(r=>r[key]===id?draft:r):[...rows,draft];
+}
+function saveLocalSurveyRows(sheet,rows){
   try{
-    await fetch(S.gasUrl,{method:'POST',mode:'no-cors',
-      headers:{'Content-Type':'text/plain'},
-      body:JSON.stringify({action:'write',sheet,rows})});
-  }catch(e){console.warn('GAS:',e);}
+    window.SurveyAssignments.set(sheet,JSON.stringify(rows));
+    S[sheet]=rows;
+    return true;
+  }catch{
+    toast('端末に保存できませんでした。ブラウザーの保存設定や空き容量を確認してください。','err',6500);
+    return false;
+  }
+}
+function mergeSurveySync(sheetRows,localRows,key){
+  const previous=new Map(localRows.map(r=>[r[key],r]));
+  const remoteIds=new Set(sheetRows.map(r=>r[key]));
+  return [...sheetRows.map(r=>previous.get(r[key])?._survey_local_draft?previous.get(r[key]):r),
+    ...localRows.filter(r=>!remoteIds.has(r[key]))];
 }
 
 // =========================================================
@@ -980,8 +858,8 @@ async function gasWrite(sheet,rows){
 function renderHist(){
   const list=document.getElementById('hist-list');
   const all=[
-    ...S.spots.map(r=>({type:'spot',id:r.spot_id,name:r.spot_name,lat:r.lat,lng:r.lng,meta:'到着'+r.arrive_dist+'m / 接近'+r.approach_dist+'m'})),
-    ...S.facilities.map(r=>({type:'facility',id:r.facility_id,name:r.facility_name,lat:r.lat,lng:r.lng,meta:'通知'+r.trigger_dist+'m'}))
+    ...S.spots.map(r=>({type:'spot',draft:r._survey_local_draft,id:r.spot_id,name:r.spot_name,lat:r.lat,lng:r.lng,meta:'到着'+r.arrive_dist+'m / 接近'+r.approach_dist+'m'})),
+    ...S.facilities.map(r=>({type:'facility',draft:r._survey_local_draft,id:r.facility_id,name:r.facility_name,lat:r.lat,lng:r.lng,meta:'通知'+r.trigger_dist+'m'}))
   ];
   if(!all.length){
     list.innerHTML='<div class="h-empty"><span class="h-empty-ic">📭</span>まだ登録がありません</div>';
@@ -992,7 +870,7 @@ function renderHist(){
       <div class="h-badge ${it.type==='spot'?'spot':'fac'}">${it.type==='spot'?'スポット':'施設'}</div>
       <div class="h-info">
         <div class="h-id">${esc(it.id)}</div>
-        <div class="h-name">${esc(it.name)}</div>
+        <div class="h-name">${esc(it.name)}${it.draft?' <small>端末の下書き</small>':''}</div>
         <div class="h-meta">${esc(it.lat)}, ${esc(it.lng)} — ${esc(it.meta)}</div>
       </div>
       <button class="h-del h-edit" onclick="editItem('${it.type}','${esc(it.id)}')">編集</button>
@@ -1013,13 +891,14 @@ function editItem(type,id){
     document.getElementById('s-name').value=row.spot_name||'';
     document.getElementById('s-id').value=row.spot_id||'';
     document.getElementById('s-id').dataset.manual='1';
+    document.getElementById('s-note').value=row._field_note||'';
     document.getElementById('s-ap').value=row.approach_dist||'30';
     document.getElementById('s-ar').value=row.arrive_dist||'15';
     document.getElementById('s-fname').value=(row.photo_url||'').replace(/\.(jpg|jpeg|png|webp)$/i,'');
     setEditCoords('s',row.lat,row.lng);
     checkId('s','spot');
     const btn=document.querySelector('#screen-spot .btn-submit');
-    if(btn) btn.textContent='💾 スポットを更新';
+    if(btn) btn.textContent='💾 端末のスポットを更新';
     showTab('spot');
   }else{
     document.getElementById('f-name').value=row.facility_name||'';
@@ -1033,7 +912,7 @@ function editItem(type,id){
     setEditCoords('f',row.lat,row.lng);
     checkId('f','facility');
     const btn=document.querySelector('#screen-fac .btn-submit');
-    if(btn) btn.textContent='💾 施設を更新';
+    if(btn) btn.textContent='💾 端末の施設を更新';
     showTab('fac');
   }
   toast('編集モードにしました','ok');
@@ -1050,11 +929,12 @@ function setEditCoords(p,lat,lng){
 }
 
 function delItem(type,id){
-  if(!confirm('「'+id+'」を削除しますか？')) return;
-  if(type==='spot'){S.spots=S.spots.filter(r=>r.spot_id!==id);lsj('spots',S.spots);gasWrite('spots',S.spots);}
-  else{S.facilities=S.facilities.filter(r=>r.facility_id!==id);lsj('facilities',S.facilities);gasWrite('facilities',S.facilities);}
+  if(!confirm('「'+id+'」をこの端末の一覧から削除しますか？ シートは変更しません。')) return;
+  const sheet=type==='spot'?'spots':'facilities';
+  const key=type==='spot'?'spot_id':'facility_id';
+  if(!saveLocalSurveyRows(sheet,S[sheet].filter(r=>r[key]!==id))) return;
   if(S.edit&&S.edit.id===id) S.edit=null;
-  updBadge(); renderHist(); toast('削除しました');
+  updBadge(); renderHist(); toast('この端末の一覧から削除しました。');
 }
 function updBadge(){
   const n=S.spots.length+S.facilities.length;
@@ -1065,31 +945,11 @@ function updBadge(){
 // =========================================================
 // SETTINGS
 // =========================================================
-function saveGas(){
-  S.gasUrl=document.getElementById('gas-url-in').value.trim();
-  lsg('gasUrl',S.gasUrl);
-  setSt('gas-st',S.gasUrl?'✓ 保存しました':'URLが空です',S.gasUrl?'ok':'err');
-}
 function saveSheet(){
   const raw=document.getElementById('sheet-id-in').value.trim();
   const m=raw.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
   S.sheetId=m?m[1]:raw; lsg('sheetId',S.sheetId);
   setSt('sync-st','✓ 保存しました','ok');
-}
-function testGas(){
-  const url=document.getElementById('gas-url-in').value.trim();
-  if(!url){setSt('gas-st','URLを入力してください','err');return;}
-  setSt('gas-st','接続テスト中…','info');
-  const cb='_gp_'+Date.now(); let sc;
-  window[cb]=data=>{
-    delete window[cb]; if(sc.parentNode)sc.parentNode.removeChild(sc);
-    setSt('gas-st',data&&data.ok?'✅ 接続成功 v'+(data.version||'?'):'❌ 接続失敗',data&&data.ok?'ok':'err');
-  };
-  sc=document.createElement('script');
-  sc.src=url+'?action=ping&callback='+cb;
-  sc.onerror=()=>setSt('gas-st','❌ ネットワークエラー','err');
-  document.head.appendChild(sc);
-  setTimeout(()=>{if(window[cb]){delete window[cb];setSt('gas-st','❌ タイムアウト','err');}},10000);
 }
 async function syncSheet(){
   if(!S.sheetId){setSt('sync-st','シートIDを設定してください','err');return;}
@@ -1097,19 +957,17 @@ async function syncSheet(){
   try{
     const [sc,fc]=await Promise.all([fetchGviz(S.sheetId,'spots'),fetchGviz(S.sheetId,'facilities')]);
     const ss=parseCsv(sc), fs=parseCsv(fc);
-    const sids=new Set(ss.map(r=>r.spot_id)), fids=new Set(fs.map(r=>r.facility_id));
-    S.spots=[...ss,...S.spots.filter(r=>!sids.has(r.spot_id))];
-    S.facilities=[...fs,...S.facilities.filter(r=>!fids.has(r.facility_id))];
-    lsj('spots',S.spots); lsj('facilities',S.facilities); updBadge();
+    if(!saveLocalSurveyRows('spots',mergeSurveySync(ss,S.spots,'spot_id'))||!saveLocalSurveyRows('facilities',mergeSurveySync(fs,S.facilities,'facility_id'))) throw Error('端末に同期結果を保存できませんでした');
+    updBadge();
     setSt('sync-st','✅ 同期完了 スポット:'+S.spots.length+' / 施設:'+S.facilities.length,'ok');
     toast('同期完了','ok');
   }catch(e){setSt('sync-st','❌ '+e.message,'err');}
 }
 function clearData(type){
-  if(!confirm('削除しますか？')) return;
-  if(type==='all'||type==='spots'){S.spots=[];lsj('spots',[]);}
-  if(type==='all'||type==='facilities'){S.facilities=[];lsj('facilities',[]);}
-  updBadge(); toast('削除しました');
+  if(!confirm('この端末のデータを削除しますか？ シートは変更しません。')) return;
+  if((type==='all'||type==='spots')&&!saveLocalSurveyRows('spots',[])) return;
+  if((type==='all'||type==='facilities')&&!saveLocalSurveyRows('facilities',[])) return;
+  updBadge(); toast('この端末から削除しました。');
 }
 
 // =========================================================
@@ -1122,17 +980,15 @@ function showTab(tab){
   });
   document.querySelector('.content').scrollTop=0;
   if(tab==='hist') renderHist();
-  if(MP[tab]) refreshMapSize(tab);
-  restoreDistOverlayPosition(tab);
-  if(tab==='sett') initDistPreview();
+  setTimeout(()=>{if(MP[tab]) MP[tab].invalidateSize();},60);
 }
 
 // =========================================================
 // UTILITIES
 // =========================================================
-async function fetchGviz(sid,sheet){
+async function fetchGviz(sid,sheet,{fresh=false}={}){
   // headers=1: gvizの型推定による複数行ヘッダー巻き込みを防ぐ(本体index.htmlと同じ対策)
-  const r=await fetch('https://docs.google.com/spreadsheets/d/'+sid+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(sheet)+'&headers=1');
+  const r=await fetch('https://docs.google.com/spreadsheets/d/'+sid+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(sheet)+'&headers=1'+(fresh?'&_='+Date.now():''),fresh?{cache:'no-store'}:undefined);
   if(!r.ok) throw new Error('シート取得失敗: '+sheet);
   return (await r.text()).replace(/^\uFEFF/,'');
 }
@@ -1158,8 +1014,8 @@ function splitC(l){
   r.push(c); return r;
 }
 function lsg(k,v){
-  if(v!==undefined){try{localStorage.setItem('sv_'+k,v);}catch(e){}return;}
-  try{return localStorage.getItem('sv_'+k);}catch(e){return null;}
+  if(v!==undefined){try{window.SurveyAssignments.set(k,v);}catch(e){toast('端末に保存できませんでした','err');}return;}
+  return window.SurveyAssignments.get(k);
 }
 function lsj(k,v){
   if(v!==undefined){lsg(k,JSON.stringify(v));return;}
@@ -1173,21 +1029,10 @@ function toast(msg,type='',dur=3000){
   e.textContent=msg; e.className='toast show'+(type?' '+type:'');
   clearTimeout(tT); tT=setTimeout(()=>{e.className='toast';},dur);
 }
-// ブラウザの戻る操作で調査画面から意図せず離れないよう確認する
-history.replaceState({survey:'base'},'',location.href);
-history.pushState({survey:'app'},'',location.href);
-let allowSurveyBack=false;
-window.addEventListener('popstate',()=>{
-  if(allowSurveyBack){allowSurveyBack=false;return;}
-  history.pushState({survey:'app'},'',location.href);
-  if(confirm('アプリを終了しますか？')){
-    allowSurveyBack=true;
-    history.back();
-  }
-});
 init();
 </script>
 <script src="survey-tracker.js"></script>
-<script src="survey-course.js"></script>
+<script src="survey-submit-course-v03.js"></script>
+<script src="survey-submission-v03.js"></script>
 </body>
 </html>

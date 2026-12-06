@@ -19,10 +19,10 @@
 <a class="back" href="./index.html">← Back to MACHI ARUKI GUIDE</a>
 <p><a href="./privacy.html" lang="ja" hreflang="ja">日本語</a></p>
 <h1>Privacy Policy</h1>
-<p class="meta">MACHI ARUKI GUIDE (Official Edition) / Effective December 5, 2026</p>
+<p class="meta">MACHI ARUKI GUIDE (Official Edition) / Effective December 5, 2026; updated December 6, 2026; updated December 6, 2026</p>
 </div></header>
 <main class="wrap">
-<p>This policy applies to MACHI ARUKI GUIDE (Official Edition) and the Editor, Surveyor, and Media Converter/Uploader on the same site. Copies operated by other organizations are subject to their own operators’ policies.</p>
+<p>This policy applies to MACHI ARUKI GUIDE (Official Edition) and its submission-only Surveyor. Copies operated by other organizations are subject to their own operators’ policies.</p>
 <nav aria-label="Contents"><ul>
 <li><a href="#walk">Location and walking records</a></li>
 <li><a href="#analytics">Analytics and external services</a></li>
@@ -52,13 +52,10 @@
 <p>The backup is stored in your own Google Drive. The app uses data it reads via the Google Drive API only to sync and restore your records, not for advertising or analytics, and does not send it to a separate database run by the operator or to other recipients. Use of data obtained from Google adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. You can use the walking guide and keep records on your device without connecting Google Drive. See the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> and <a href="https://developers.google.com/workspace/drive/api/guides/appdata">Google’s guide to the app data folder</a>.</p>
 </section>
 <section id="editor">
-<h2>4. Course creation, field surveys, and media uploads</h2>
-<h3>Editor</h3>
-<p>The Editor reads courses, stops, facilities, coordinates, descriptions, and photo and audio URLs from the Google spreadsheet you specify. When you save, it sends the relevant sheet rows and write token to the Google Apps Script endpoint you configured. Connection details, write tokens, and display settings may be stored in your browser. Do not leave a token on a shared device or put personal or confidential information in a shared spreadsheet or content intended for publication.</p>
-<h3>Surveyor</h3>
-<p>With your permission, the Surveyor uses your device’s location to verify the positions of stops and facilities. Names and coordinates are stored on the device. If Apps Script is configured, adding, editing, or deleting a record sends the relevant sheet rows to that endpoint. In editions with the measurement feature, results are kept on the device. If you choose to save the results to a spreadsheet, course information such as distance and duration, along with the write token, is sent to the configured endpoint.</p>
-<h3>Media Converter/Uploader</h3>
-<p>Photos and audio you select are converted in your browser. The converted media and destination details are sent to GitHub only when you choose to upload, using the GitHub access token you entered. Destination settings are stored in your browser, and the token is stored in the tab’s session. Other people can view media published in a public repository or at a public URL. Before uploading, check that material containing another person’s face, voice, or other identifying details can be published.</p>
+<h2>4. Submission-only Surveyor and operations tools</h2>
+<p>With your permission, the Surveyor uses your device’s location to identify stops and measure walking distance and time. Survey drafts, including selected photos and notes, are stored in your browser. The tool can read publicly available data from a Google spreadsheet you specify, but it does not write survey results to the sheet or ask for a write token.</p>
+<p>Choosing to save the survey results creates a JSON file on your device containing course and stop records and any attached photos. It is not sent automatically. Please check the contents and recipient before sharing it with the operator. Check whether material containing other people’s faces or personal information can be shared or published.</p>
+<p>The operations editor and media uploader are not hosted on this site. Reviewing submissions and exporting changes in the operations editor take place on the device. These changes are not automatically applied to the live guide.</p>
 </section>
 <section id="choices">
 <h2>5. Your choices, deletion, and contact</h2>

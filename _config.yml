@@ -1,0 +1,12 @@
+# Public build: visitor guide, submission-only surveyor, and their assets.
+# The operations tools stay in the source repository, not the Pages site.
+exclude:
+  - editor.html
+  - editor-preview-runtime.js
+  - editor-ui.css
+  - editor-ui.js
+  - media-uploader.html
+  - survey-course.js
+  - survey-submit-course.js
+  - survey-submission.js
+  - tests
