@@ -1,0 +1,11 @@
+{
+  "name": "machi-aruki-guide",
+  "compatibility_date": "2026-12-16",
+  "preview_urls": false,
+  "build": {"command": "node .cloudflare/build.cjs"},
+  "assets": {
+    "directory": "./.cloudflare/public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
